@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlotPro - Cassino Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TELA DE LOGIN -->
+<div id="telaLogin" class="tela-ativa">
+  <div class="login-container">
+    <div class="logo-login">🎰 SlotPro</div>
+    <div class="tabs-login">
+      <button class="tab-btn ativo" onclick="mudarTab('login')">Login</button>
+      <button class="tab-btn" onclick="mudarTab('cadastro')">Cadastro</button>
+    </div>
+
+    <!-- FORM LOGIN -->
+    <form id="formLogin" class="tab-content ativo">
+      <input type="email" id="emailLogin" placeholder="📧 Email" required>
+      <input type="password" id="senhaLogin" placeholder="🔐 Senha" required>
+      <button type="submit" class="btn-principal">Entrar 🚀</button>
+    </form>
+
+    <!-- FORM CADASTRO -->
+    <form id="formCadastro" class="tab-content">
+      <input type="text" id="nomeCadastro" placeholder="👤 Seu Nome" required>
+      <input type="email" id="emailCadastro" placeholder="📧 Email" required>
+      <input type="password" id="senhaCadastro" placeholder="🔐 Senha" required>
+      <input type="password" id="confirmaSenha" placeholder="🔐 Confirmar Senha" required>
+      <button type="submit" class="btn-principal">Criar Conta ✨</button>
+    </form>
+  </div>
+</body>
+</div>
+
+<!-- TELA PRINCIPAL -->
+<div id="telaApp" class="tela-app">
+  
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <button class="btn-menu" onclick="toggleMenu()">☰</button>
+      <div class="logo">🎰 SlotPro</div>
+    </div>
+    <div class="header-right">
+      <div class="saldo-display">
+        <span class="saldo-label">Saldo</span>
+        <span class="saldo-valor">R$ <span id="saldoValor">100.00</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU LATERAL -->
+  <div id="menuLateral" class="menu-lateral">
+    <div class="menu-header">
+      <h3 id="nomeUsuario">Usuário</h3>
+      <button onclick="fecharMenu()">✕</button>
+    </div>
+    <div class="menu-items">
+      <button onclick="abrirDeposito()" class="menu-item">💳 Depósito PIX</button>
+      <button onclick="abrirSaque()" class="menu-item">💸 Saque PIX</button>
+      <button onclick="abrirHistorico()" class="menu-item">📊 Histórico</button>
+      <button onclick="abrirConfiguracoes()" class="menu-item">⚙️ Configurações</button>
+      <button onclick="logout()" class="menu-item sair">🚪 Sair</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY MENU -->
+  <div id="overlayMenu" class="overlay-menu" onclick="fecharMenu()"></div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="container-principal">
+    
+    <!-- MÁQUINA CAÇA-NÍQUEIS -->
+    <div class="maquina-slots">
+      <div class="slots-display">
+        <div class="slot-box" id="slot1">🍒</div>
+        <div class="slot-box" id="slot2">🍋</div>
+        <div class="slot-box" id="slot3">🍉</div>
+      </div>
+      <div class="resultado-display" id="resultado">Escolha sua aposta!</div>
+    </div>
+
+    <!-- SEÇÃO DE APOSTA -->
+    <div class="secao-aposta">
+      <div class="aposta-group">
+        <label>💰 Aposta (R$)</label>
+        <div class="aposta-controls">
+          <button class="btn-menos" onclick="diminuirAposta()">−</button>
+          <input type="number" id="inputAposta" value="10" min="1" max="1000" readonly>
+          <button class="btn-mais" onclick="aumentarAposta()">+</button>
+        </div>
+        <div class="aposta-presets">
+          <button class="preset" onclick="definirAposta(1)">R$1</button>
+          <button class="preset" onclick="definirAposta(10)">R$10</button>
+          <button class="preset" onclick="definirAposta(50)">R$50</button>
+          <button class="preset" onclick="definirAposta(100)">R$100</button>
+          <button class="preset" onclick="definirAposta(500)">R$500</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTÃO GIRAR -->
+    <button id="btnGirar" class="btn-girar" onclick="iniciarGiro()">🎰 GIRAR AGORA</button>
+
+    <!-- ÚLTIMAS RODADAS -->
+    <div class="ultimas-rodadas">
+      <h3>📊 Últimas Rodadas</h3>
+      <div id="historicoRodadas" class="historico-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAIS -->
+
+<!-- MODAL DEPÓSITO -->
+<div id="modalDeposito" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>💳 Depósito via PIX</h2>
+      <button onclick="fecharModal('modalDeposito')" class="btn-fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-code-container">
+        <div class="qr-code">█ █ ███ █ █</div>
+        <p class="chave-pix">00020126580014br.gov.bcb.pix</p>
+      </div>
+      <input type="number" id="valorDeposito" placeholder="Valor (R$)" min="1" max="10000">
+      <input type="text" id="nomeDeposito" placeholder="Seu nome" maxlength="30">
+      <button onclick="confirmarDeposito()" class="btn-principal">Confirmar Depósito 💰</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SAQUE -->
+<div id="modalSaque" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>💸 Saque via PIX</h2>
+      <button onclick="fecharModal('modalSaque')" class="btn-fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="number" id="valorSaque" placeholder="Valor (R$)" min="1">
+      <select id="chavePix" class="select-pix">
+        <option value="">Selecione uma chave PIX</option>
+        <option value="email">📧 Email</option>
+        <option value="cpf">🆔 CPF</option>
+        <option value="telefone">📱 Telefone</option>
+        <option value="aleatoria">🔑 Chave Aleatória</option>
+      </select>
+      <input type="text" id="chavePiXValue" placeholder="Digite sua chave PIX" maxlength="60">
+      <button onclick="confirmarSaque()" class="btn-principal">Solicitar Saque 💳</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HISTÓRICO -->
+<div id="modalHistorico" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>📊 Histórico de Transações</h2>
+      <button onclick="fecharModal('modalHistorico')" class="btn-fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="listaHistorico" class="lista-historico"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIGURAÇÕES -->
+<div id="modalConfiguracao" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>⚙️ Configurações</h2>
+      <button onclick="fecharModal('modalConfiguracao')" class="btn-fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="config-group">
+        <label>
+          <input type="checkbox" id="somAtivado" checked>
+          🔊 Som ativado
+        </label>
+      </div>
+      <div class="config-group">
+        <label>
+          <input type="checkbox" id="animacoesAtivadas" checked>
+          ✨ Animações ativadas
+        </label>
+      </div>
+      <div class="config-group">
+        <button onclick="resetarJogo()" class="btn-perigo">🔄 Resetar Jogo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICAÇÃO TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
